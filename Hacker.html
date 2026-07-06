@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Scan...</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas,monospace;
+}
+
+body{
+background:#000;
+color:#00ff55;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+#terminal{
+padding:20px;
+font-size:18px;
+white-space:pre-wrap;
+}
+
+.progress{
+width:80%;
+height:25px;
+border:2px solid #00ff55;
+margin:20px auto;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#00ff55;
+transition:.15s;
+}
+
+#final{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+}
+
+h1{
+font-size:55px;
+color:#00ff55;
+text-shadow:0 0 20px #00ff55;
+}
+
+p{
+margin-top:20px;
+font-size:24px;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="terminal"></div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="final">
+<h1>😂 GOT YOU!</h1>
+<p>
+Nothing was hacked.<br><br>
+This was only a harmless prank.<br><br>
+Have a nice day 😎
+</p>
+</div>
+
+<script>
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
+const font=16;
+const columns=canvas.width/font;
+const drops=[];
+
+for(let i=0;i<columns;i++) drops[i]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff55";
+ctx.font=font+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*font,drops[i]*font);
+
+if(drops[i]*font>canvas.height && Math.random()>0.97)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,35);
+
+const lines=[
+
+"Initializing secure scanner...",
+"Connecting...",
+"Scanning installed applications...",
+"Checking media files...",
+"Analyzing network...",
+"Decrypting fake database...",
+"Reading imaginary logs...",
+"Collecting absolutely nothing...",
+"Almost finished...",
+"Finalizing prank..."
+
+];
+
+let t=document.getElementById("terminal");
+let i=0;
+
+function type(){
+
+if(i<lines.length){
+
+t.innerHTML+=lines[i]+"<br>";
+
+i++;
+
+setTimeout(type,900);
+
+}
+
+}
+
+type();
+
+let bar=document.getElementById("bar");
+
+let p=0;
+
+let timer=setInterval(()=>{
+
+p++;
+
+bar.style.width=p+"%";
+
+if(p>=100){
+
+clearInterval(timer);
+
+document.querySelector(".progress").style.display="none";
+document.getElementById("terminal").style.display="none";
+
+document.getElementById("final").style.display="block";
+
+}
+
+},120);
+
+</script>
+
+</body>
+</html>
